@@ -7,16 +7,16 @@
 
 @layer base {
   :root {
-    --primary: #214D3E; /* Dark Green */
+    --primary: #214d3e; /* Dark Green */
     --primary-light: #2d6653;
-    --secondary: #EAF4F3; /* Light Sage Green */
-    --accent: #F4C7A1; /* Peach Accent */
-    --bg-color: #faf9ef; /* Warm matte tone */
+    --secondary: #eaf4f3; /* Light Sage Green */
+    --accent: #f4c7a1; /* Peach Accent */
+    --bg-color: #ffffff; /* Warm matte tone */
     --white: #ffffff; /* Pure White */
     --surface-color: #ffffff; /* Clean Pure White Surface */
     --text-dark: #111111; /* Deep Black for high legibility */
     --text-light: #484848; /* Matte Charcoal Gray */
-    --glass-bg: rgba(250, 249, 239, 0.9);
+    --glass-bg: rgba(239, 241, 250, 0.9);
     --glass-border: rgba(0, 0, 0, 0.07);
     --shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
     --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
@@ -38,17 +38,30 @@
 }
 
 @keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-20px); }
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
 }
 
 @keyframes shimmerBg {
-  0% { background-position: 100% 0; }
-  100% { background-position: -100% 0; }
+  0% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: -100% 0;
+  }
 }
 @keyframes simmer {
-  0% { background-position: 100% 0; }
-  100% { background-position: -100% 0; }
+  0% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: -100% 0;
+  }
 }
 
 @keyframes wordRotateIn {
@@ -175,17 +188,37 @@
 }
 
 @keyframes arrow-slide {
-  0% { transform: translate(0, 0); opacity: 1; }
-  45% { transform: translate(120%, -120%); opacity: 1; }
-  46% { opacity: 0; }
-  54% { opacity: 0; transform: translate(-120%, 120%); }
-  55% { opacity: 1; }
-  100% { transform: translate(0, 0); opacity: 1; }
+  0% {
+    transform: translate(0, 0);
+    opacity: 1;
+  }
+  45% {
+    transform: translate(120%, -120%);
+    opacity: 1;
+  }
+  46% {
+    opacity: 0;
+  }
+  54% {
+    opacity: 0;
+    transform: translate(-120%, 120%);
+  }
+  55% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(0, 0);
+    opacity: 1;
+  }
 }
 
 @keyframes marquee {
-  0% { transform: translateX(0%); }
-  100% { transform: translateX(-50%); }
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
 }
 
 .animate-marquee {

@@ -10,7 +10,7 @@ const stats = [
 
 export function StatsSection() {
   return (
-    <section className="bg-[#faf9ef] py-[40px] md:py-[120px] overflow-hidden">
+    <section className="bg-[var(--bg-color)] py-[40px] md:py-[120px] overflow-hidden">
       <div className="container mx-auto px-6 md:px-8 max-w-[1200px]">
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-12">
           {stats.map((stat, idx) => (

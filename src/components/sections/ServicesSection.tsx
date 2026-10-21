@@ -188,7 +188,7 @@ export function ServicesSection() {
   return (
     <section
       id="services"
-      className="bg-[#faf9ef] py-[40px] md:py-[100px]">
+      className="bg-[var(--bg-color)] py-[40px] md:py-[100px]">
       <div className="container mx-auto px-6 md:px-8 max-w-[1200px]">
         <div className="text-center max-w-[600px] mx-auto mb-6 md:mb-16">
           <h2 className="text-3xl md:text-4xl font-cormorant font-semibold text-[var(--primary)] mb-4">

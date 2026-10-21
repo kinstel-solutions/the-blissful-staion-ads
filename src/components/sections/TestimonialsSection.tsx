@@ -60,7 +60,7 @@ const testimonials = [
 
 function ReviewCard({ t }: { t: (typeof testimonials)[0] }) {
   return (
-    <div className="shrink-0 bg-[#faf9ef] p-6 md:p-7 rounded-[24px] flex flex-col justify-between border border-[rgba(0,0,0,0.06)] shadow-[0_2px_12px_rgba(0,0,0,0.03)] select-none snap-center transition-all duration-300 hover:shadow-[0_8px_24px_rgba(0,0,0,0.06)] w-[290px] sm:w-[320px] md:w-[350px] min-h-[250px]">
+    <div className="shrink-0 bg-[var(--bg-color)] p-6 md:p-7 rounded-[24px] flex flex-col justify-between border border-[rgba(0,0,0,0.06)] shadow-[0_2px_12px_rgba(0,0,0,0.03)] select-none snap-center transition-all duration-300 hover:shadow-[0_8px_24px_rgba(0,0,0,0.06)] w-[290px] sm:w-[320px] md:w-[350px] min-h-[250px]">
       <div>
         <div className="text-yellow-400 text-lg tracking-widest mb-3">
           ★★★★★

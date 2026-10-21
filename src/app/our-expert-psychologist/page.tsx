@@ -1,7 +1,99 @@
 import React from "react";
 import Image from "next/image";
+import type { Metadata } from "next";
 import { AlexButton } from "@/components/ui/AlexButton";
-import { CheckCircle2, Mail, Phone, MapPin, Globe } from "lucide-react";
+import { CheckCircle2, MapPin, Globe } from "lucide-react";
+
+export const metadata: Metadata = {
+  title: "Swatantra Kumar | Clinical Psychologist in Lucknow | The Blissful Station",
+  description:
+    "Consult Swatantra Kumar, RCI-registered Clinical Psychologist and Founder at The Blissful Station in Lucknow. Compassionate, evidence-based therapy for anxiety, depression, and personal growth.",
+  keywords: [
+    "Swatantra Kumar",
+    "Swatantra Kumar Psychologist",
+    "Swatantra Kumar Lucknow",
+    "Clinical Psychologist Lucknow",
+    "Psychologist in Lucknow",
+    "The Blissful Station",
+  ],
+  alternates: {
+    canonical: "https://www.theblissfulstation.com/our-expert-psychologist",
+  },
+  openGraph: {
+    title: "Swatantra Kumar | Clinical Psychologist in Lucknow",
+    description:
+      "Consult Swatantra Kumar, RCI-registered Clinical Psychologist and Founder at The Blissful Station. Evidence-based, compassionate psychological care in Lucknow.",
+    url: "https://www.theblissfulstation.com/our-expert-psychologist",
+    siteName: "The Blissful Station",
+    type: "profile",
+    images: [
+      {
+        url: "https://www.theblissfulstation.com/new_Images/tbs_clinician.jpeg",
+        width: 800,
+        height: 1000,
+        alt: "Swatantra Kumar - Clinical Psychologist",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Swatantra Kumar | Clinical Psychologist in Lucknow",
+    description:
+      "RCI-registered Clinical Psychologist & Founder at The Blissful Station, Lucknow.",
+    images: ["https://www.theblissfulstation.com/new_Images/tbs_clinician.jpeg"],
+  },
+};
+
+const psychologistSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://www.theblissfulstation.com/our-expert-psychologist#swatantra-kumar",
+      "name": "Swatantra Kumar",
+      "jobTitle": "Founder & Clinical Psychologist",
+      "description":
+        "RCI-registered Clinical Psychologist providing evidence-based, compassionate psychological care for anxiety, depression, trauma, and personal growth in Lucknow.",
+      "image": "https://www.theblissfulstation.com/new_Images/tbs_clinician.jpeg",
+      "url": "https://www.theblissfulstation.com/our-expert-psychologist",
+      "worksFor": {
+        "@type": "MedicalBusiness",
+        "name": "The Blissful Station",
+        "url": "https://www.theblissfulstation.com",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "2/536, Vikalp Khand, Gomti Nagar",
+          "addressLocality": "Lucknow",
+          "addressRegion": "UP",
+          "postalCode": "226010",
+          "addressCountry": "IN"
+        }
+      },
+      "knowsAbout": [
+        "Clinical Psychology",
+        "Cognitive Behavioral Therapy (CBT)",
+        "Acceptance and Commitment Therapy (ACT)",
+        "Trauma-Informed Therapy",
+        "Anxiety & Depression Treatment"
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.theblissfulstation.com/our-expert-psychologist#sanghmitra",
+      "name": "Sanghmitra",
+      "jobTitle": "Clinical Psychologist",
+      "description":
+        "RCI-registered Clinical Psychologist with M.Phil in Clinical Psychology specializing in Narrative Therapy, CBT, DBT, ACT, and psychological assessments.",
+      "image": "https://www.theblissfulstation.com/assets/sanghmitra.webp",
+      "url": "https://www.theblissfulstation.com/our-expert-psychologist",
+      "worksFor": {
+        "@type": "MedicalBusiness",
+        "name": "The Blissful Station",
+        "url": "https://www.theblissfulstation.com"
+      }
+    }
+  ]
+};
 
 export default function ExpertPsychologistPage() {
   const expertise = [
@@ -22,6 +114,10 @@ export default function ExpertPsychologistPage() {
 
   return (
     <main className="pt-16 md:pt-32 pb-10 md:pb-20 bg-[var(--bg-color)] min-h-screen">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(psychologistSchema) }}
+      />
       <div className="container mx-auto px-6 md:px-8 max-w-[1100px]">
         {/* Page Heading */}
         <div className="text-center max-w-[800px] mx-auto mb-12 md:mb-16">
@@ -59,14 +155,14 @@ export default function ExpertPsychologistPage() {
               Founder & Clinical Psychologist
             </div>
             <h2 className="text-4xl md:text-6xl font-cormorant font-medium text-[var(--text-dark)] mb-4 leading-tight">
-              Hello, I'm <br />
+              Hello, I&apos;m <br />
               <span className="italic simmer-text">Swatantra Kumar</span>
             </h2>
             <p className="text-xl text-[var(--primary)] font-medium mb-6 font-cormorant tracking-wide">
               Registered Clinical Psychologist (RCI)
             </p>
             <p className="text-lg text-[var(--text-light)] mb-8 leading-relaxed max-w-[600px]">
-              With my practice, I've created a space dedicated to helping people
+              With my practice, I&apos;ve created a space dedicated to helping people
               express, connect, understand, and transform themselves. In a world
               of quick fixes, my approach blends evidence-based scientific
               practices with empathetic care.
@@ -98,7 +194,7 @@ export default function ExpertPsychologistPage() {
             </div>
 
             <h2 className="text-4xl md:text-6xl font-cormorant font-medium text-[var(--text-dark)] mb-4 leading-tight">
-              Hello, I'm <br />
+              Hello, I&apos;m <br />
               <span className="italic simmer-text">Sanghmitra</span>
             </h2>
             <p className="text-xl text-[var(--primary)] font-medium mb-6 font-cormorant tracking-wide">
@@ -176,8 +272,8 @@ export default function ExpertPsychologistPage() {
               Our Philosophy
             </span>
             <h2 className="text-3xl md:text-4xl font-cormorant font-medium text-[var(--text-dark)] mb-4 md:mb-8 italic">
-              "For those who value therapy the way it is meant to be: Ethical,
-              Focused, and Transformative"
+              &ldquo;For those who value therapy the way it is meant to be: Ethical,
+              Focused, and Transformative&rdquo;
             </h2>
             <p className="text-lg text-[var(--text-light)]">
               I believe in helping clients discover their story, find real

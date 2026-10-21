@@ -146,7 +146,7 @@ export function HeroSection() {
   return (
     <section
       id="hero"
-      className="relative overflow-hidden pt-[80px] md:pt-[190px] pb-[6vw] md:pb-[15vw] bg-[#faf9ef]">
+      className="relative overflow-hidden pt-[80px] md:pt-[190px] pb-[6vw] md:pb-[15vw] bg-[var(--bg-color)]">
       <div className="container mx-auto px-6 md:px-8 max-w-[1300px]">
         <div className="flex flex-col items-center text-center">
           <div className="flex flex-col items-center">
