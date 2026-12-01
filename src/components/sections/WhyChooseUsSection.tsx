@@ -1,5 +1,9 @@
+"use client";
+
 import React from "react";
 import { AlexButton } from "@/components/ui/AlexButton";
+import { Phone } from "lucide-react";
+import { trackGAEvent } from "@/utils/analytics";
 
 const features = [
   {
@@ -47,9 +51,17 @@ export function WhyChooseUsSection() {
               in Lucknow, our station is dedicated to your well-being.
             </p>
             <AlexButton
-              href="#contact"
+              href="tel:+919793743769"
+              onClick={() =>
+                trackGAEvent("phone_call", {
+                  element_id: "why_choose_us_phone_click",
+                })
+              }
+              icon={
+                <Phone className="w-4 h-4 text-[var(--primary)] group-hover:text-white transition-colors duration-300" />
+              }
               size="md">
-              Our Clinical Standards
+              Let&apos;s Talk
             </AlexButton>
           </div>
 

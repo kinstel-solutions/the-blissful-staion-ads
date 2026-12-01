@@ -11,7 +11,8 @@ import { createPortal } from "react-dom";
 import Image from "next/image";
 import { AlexButton } from "@/components/ui/AlexButton";
 import { RotatingWords } from "@/components/ui/RotatingWords";
-import { ChevronLeft, ChevronRight, Leaf, X, ZoomIn } from "lucide-react";
+import { ChevronLeft, ChevronRight, Leaf, Phone, X, ZoomIn } from "lucide-react";
+import { trackGAEvent } from "@/utils/analytics";
 
 const emptySubscribe = () => () => {};
 
@@ -189,14 +190,18 @@ export function HeroSection() {
 
             <div className="flex flex-col sm:flex-row gap-4 items-center justify-center">
               <AlexButton
-                href="#booking-form"
-                onClick={(e) => {
-                  e.preventDefault();
-                  window.dispatchEvent(new CustomEvent("focus-booking-form"));
-                }}
+                href="tel:+919793743769"
+                onClick={() =>
+                  trackGAEvent("phone_call", {
+                    element_id: "hero_phone_click",
+                  })
+                }
+                icon={
+                  <Phone className="w-4 h-4 text-[var(--primary)] group-hover:text-white transition-colors duration-300" />
+                }
                 size="md"
                 className="shadow-lg hover:shadow-xl">
-                Inquire Now
+                Let&apos;s Talk
               </AlexButton>
               <AlexButton
                 href="#booking-form"

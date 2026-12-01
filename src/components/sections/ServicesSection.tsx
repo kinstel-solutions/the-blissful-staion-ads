@@ -17,10 +17,12 @@ import {
   Flower,
   ChevronDown,
   ChevronUp,
+  Phone,
   RotateCw,
   Sparkles,
   Rainbow,
 } from "lucide-react";
+import { trackGAEvent } from "@/utils/analytics";
 
 interface ServiceItem {
   icon: React.ElementType;
@@ -264,13 +266,17 @@ export function ServicesSection() {
 
         <div className="mt-6 md:mt-16 flex justify-center">
           <AlexButton
-            href="#booking-form"
-            onClick={(e) => {
-              e.preventDefault();
-              window.dispatchEvent(new CustomEvent("focus-booking-form"));
-            }}
+            href="tel:+919793743769"
+            onClick={() =>
+              trackGAEvent("phone_call", {
+                element_id: "services_phone_click",
+              })
+            }
+            icon={
+              <Phone className="w-4 h-4 text-[var(--primary)] group-hover:text-white transition-colors duration-300" />
+            }
             size="md">
-            Schedule My Appointment
+            Let&apos;s Talk
           </AlexButton>
         </div>
       </div>
