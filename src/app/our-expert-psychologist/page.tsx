@@ -5,7 +5,8 @@ import { AlexButton } from "@/components/ui/AlexButton";
 import { CheckCircle2, MapPin, Globe } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Swatantra Kumar | Clinical Psychologist in Lucknow | The Blissful Station",
+  title:
+    "Swatantra Kumar | Clinical Psychologist in Lucknow | The Blissful Station",
   description:
     "Consult Swatantra Kumar, RCI-registered Clinical Psychologist and Founder at The Blissful Station in Lucknow. Compassionate, evidence-based therapy for anxiety, depression, and personal growth.",
   keywords: [
@@ -40,7 +41,9 @@ export const metadata: Metadata = {
     title: "Swatantra Kumar | Clinical Psychologist in Lucknow",
     description:
       "RCI-registered Clinical Psychologist & Founder at The Blissful Station, Lucknow.",
-    images: ["https://www.theblissfulstation.com/new_Images/tbs_clinician.jpeg"],
+    images: [
+      "https://www.theblissfulstation.com/new_Images/tbs_clinician.jpeg",
+    ],
   },
 };
 
@@ -49,50 +52,52 @@ const psychologistSchema = {
   "@graph": [
     {
       "@type": "Person",
-      "@id": "https://www.theblissfulstation.com/our-expert-psychologist#swatantra-kumar",
-      "name": "Swatantra Kumar",
-      "jobTitle": "Founder & Clinical Psychologist",
-      "description":
+      "@id":
+        "https://www.theblissfulstation.com/our-expert-psychologist#swatantra-kumar",
+      name: "Swatantra Kumar",
+      jobTitle: "Founder & Clinical Psychologist",
+      description:
         "RCI-registered Clinical Psychologist providing evidence-based, compassionate psychological care for anxiety, depression, trauma, and personal growth in Lucknow.",
-      "image": "https://www.theblissfulstation.com/new_Images/tbs_clinician.jpeg",
-      "url": "https://www.theblissfulstation.com/our-expert-psychologist",
-      "worksFor": {
+      image: "https://www.theblissfulstation.com/new_Images/tbs_clinician.jpeg",
+      url: "https://www.theblissfulstation.com/our-expert-psychologist",
+      worksFor: {
         "@type": "MedicalBusiness",
-        "name": "The Blissful Station",
-        "url": "https://www.theblissfulstation.com",
-        "address": {
+        name: "The Blissful Station",
+        url: "https://www.theblissfulstation.com",
+        address: {
           "@type": "PostalAddress",
-          "streetAddress": "2/536, Vikalp Khand, Gomti Nagar",
-          "addressLocality": "Lucknow",
-          "addressRegion": "UP",
-          "postalCode": "226010",
-          "addressCountry": "IN"
-        }
+          streetAddress: "2/536, Vikalp Khand, Gomti Nagar",
+          addressLocality: "Lucknow",
+          addressRegion: "UP",
+          postalCode: "226010",
+          addressCountry: "IN",
+        },
       },
-      "knowsAbout": [
+      knowsAbout: [
         "Clinical Psychology",
         "Cognitive Behavioral Therapy (CBT)",
         "Acceptance and Commitment Therapy (ACT)",
         "Trauma-Informed Therapy",
-        "Anxiety & Depression Treatment"
-      ]
+        "Anxiety & Depression Treatment",
+      ],
     },
     {
       "@type": "Person",
-      "@id": "https://www.theblissfulstation.com/our-expert-psychologist#sanghmitra",
-      "name": "Sanghmitra",
-      "jobTitle": "Clinical Psychologist",
-      "description":
+      "@id":
+        "https://www.theblissfulstation.com/our-expert-psychologist#sanghmitra",
+      name: "Sanghmitra",
+      jobTitle: "Clinical Psychologist",
+      description:
         "RCI-registered Clinical Psychologist with M.Phil in Clinical Psychology specializing in Narrative Therapy, CBT, DBT, ACT, and psychological assessments.",
-      "image": "https://www.theblissfulstation.com/assets/sanghmitra.webp",
-      "url": "https://www.theblissfulstation.com/our-expert-psychologist",
-      "worksFor": {
+      image: "https://www.theblissfulstation.com/assets/sanghmitra.webp",
+      url: "https://www.theblissfulstation.com/our-expert-psychologist",
+      worksFor: {
         "@type": "MedicalBusiness",
-        "name": "The Blissful Station",
-        "url": "https://www.theblissfulstation.com"
-      }
-    }
-  ]
+        name: "The Blissful Station",
+        url: "https://www.theblissfulstation.com",
+      },
+    },
+  ],
 };
 
 export default function ExpertPsychologistPage() {
@@ -125,10 +130,12 @@ export default function ExpertPsychologistPage() {
             CLINICAL EXCELLENCE & COMPASSION
           </div>
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-cormorant font-medium text-[var(--text-dark)] mb-4 leading-tight">
-            Meet Our <span className="italic simmer-text">Expert Psychologists</span>
+            Meet Our{" "}
+            <span className="italic simmer-text">Expert Psychologists</span>
           </h1>
           <p className="text-lg text-[var(--text-light)] leading-relaxed">
-            RCI-registered clinicians providing ethical, scientific, and compassionate psychological care tailored to your unique journey.
+            RCI-registered clinicians providing ethical, scientific, and
+            compassionate psychological care tailored to your unique journey.
           </p>
         </div>
 
@@ -141,8 +148,11 @@ export default function ExpertPsychologistPage() {
                 alt="Swatantra Kumar - Clinical Psychologist"
                 width={800}
                 height={1000}
+                sizes="(max-width: 1024px) 100vw, 440px"
                 className="w-full h-auto object-cover aspect-[4/5]"
-                priority
+                preload
+                fetchPriority="high"
+                quality={70}
               />
             </div>
             {/* Decorative Elements */}
@@ -162,14 +172,16 @@ export default function ExpertPsychologistPage() {
               Registered Clinical Psychologist (RCI)
             </p>
             <p className="text-lg text-[var(--text-light)] mb-8 leading-relaxed max-w-[600px]">
-              With my practice, I&apos;ve created a space dedicated to helping people
-              express, connect, understand, and transform themselves. In a world
-              of quick fixes, my approach blends evidence-based scientific
-              practices with empathetic care.
+              With my practice, I&apos;ve created a space dedicated to helping
+              people express, connect, understand, and transform themselves. In
+              a world of quick fixes, my approach blends evidence-based
+              scientific practices with empathetic care.
             </p>
 
             <AlexButton
-              href="/#booking-form"
+              href="https://mindstel.com/therapist/b03d9a57-c7b5-451d-8510-0ed0fb9b3a97"
+              target="_blank"
+              rel="noopener noreferrer"
               size="md"
               className="shadow-xl">
               Schedule My Appointment
@@ -202,11 +214,20 @@ export default function ExpertPsychologistPage() {
             </p>
 
             <p className="text-lg text-[var(--text-light)] mb-4 leading-relaxed max-w-[600px]">
-              Sanghmitra is a Clinical Psychologist who works with depression, anxiety, self-image concerns, substance use, career-related concerns, and life stressors. She also conducts psychological assessments, including intelligence, neuropsychological, and projective assessments, and provides psychoeducation.
+              Sanghmitra is a Clinical Psychologist who works with depression,
+              anxiety, self-image concerns, substance use, career-related
+              concerns, and life stressors. She also conducts psychological
+              assessments, including intelligence, neuropsychological, and
+              projective assessments, and provides psychoeducation.
             </p>
 
             <p className="text-base md:text-lg text-[var(--text-light)] mb-6 leading-relaxed max-w-[600px]">
-              Her approach is integrative, drawing from <strong>Narrative Therapy</strong>, <strong>CBT</strong>, <strong>DBT</strong>, and <strong>ACT</strong>. She works collaboratively and compassionately, helping clients understand their experiences, develop practical coping skills, regulate emotions, and build meaningful change.
+              Her approach is integrative, drawing from{" "}
+              <strong>Narrative Therapy</strong>, <strong>CBT</strong>,{" "}
+              <strong>DBT</strong>, and <strong>ACT</strong>. She works
+              collaboratively and compassionately, helping clients understand
+              their experiences, develop practical coping skills, regulate
+              emotions, and build meaningful change.
             </p>
 
             {/* Quote Card */}
@@ -216,7 +237,9 @@ export default function ExpertPsychologistPage() {
               </p>
               <div className="flex justify-between items-center text-xs text-[var(--primary)] font-medium">
                 <span>— Michael White</span>
-                <span className="italic">Perspective creates a difference.</span>
+                <span className="italic">
+                  Perspective creates a difference.
+                </span>
               </div>
             </div>
 
@@ -240,7 +263,9 @@ export default function ExpertPsychologistPage() {
             </div>
 
             <AlexButton
-              href="/#booking-form"
+              href="https://mindstel.com/therapist/d8675d47-892f-475c-871f-7f588ad5efe8"
+              target="_blank"
+              rel="noopener noreferrer"
               size="md"
               className="shadow-xl">
               Schedule My Appointment
@@ -255,7 +280,9 @@ export default function ExpertPsychologistPage() {
                 alt="Sanghmitra - Clinical Psychologist"
                 width={825}
                 height={1024}
+                sizes="(max-width: 1024px) 100vw, 440px"
                 className="w-full h-auto object-cover aspect-[4/5] object-top"
+                quality={70}
               />
             </div>
             {/* Decorative Elements */}
@@ -272,8 +299,8 @@ export default function ExpertPsychologistPage() {
               Our Philosophy
             </span>
             <h2 className="text-3xl md:text-4xl font-cormorant font-medium text-[var(--text-dark)] mb-4 md:mb-8 italic">
-              &ldquo;For those who value therapy the way it is meant to be: Ethical,
-              Focused, and Transformative&rdquo;
+              &ldquo;For those who value therapy the way it is meant to be:
+              Ethical, Focused, and Transformative&rdquo;
             </h2>
             <p className="text-lg text-[var(--text-light)]">
               I believe in helping clients discover their story, find real
@@ -377,6 +404,8 @@ export default function ExpertPsychologistPage() {
                     sizes="(max-width: 768px) 95vw, 35vw"
                     className="object-cover transition-transform duration-1000 group-hover/card:scale-105"
                     draggable="false"
+                    quality={70}
+                    fetchPriority="low"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[rgba(33,77,62,0.9)] via-[rgba(33,77,62,0.2)] to-transparent opacity-80 md:opacity-0 group-hover/card:opacity-100 transition-opacity duration-500 flex items-end p-8 md:p-14">
                     <span className="text-white font-cormorant text-2xl md:text-3xl font-medium tracking-wide drop-shadow-md transform translate-y-4 group-hover/card:translate-y-0 transition-transform duration-500">
@@ -394,7 +423,7 @@ export default function ExpertPsychologistPage() {
         {/* Location & Accessibility */}
         <div className="flex flex-wrap justify-center gap-3 mb-10">
           <div className="inline-flex items-center bg-[#E8F5E9] text-[var(--primary)] text-[12px] font-bold tracking-[1.5px] px-6 py-2 rounded-full uppercase font-outfit">
-            20% Off First Session
+            50% Off First Session
           </div>
           <div className="inline-flex items-center bg-[#E8F5E9] text-[var(--primary)] text-[12px] font-bold tracking-[1.5px] px-6 py-2 rounded-full uppercase font-outfit">
             Student & Special Discounts
@@ -429,17 +458,24 @@ export default function ExpertPsychologistPage() {
             <p className="mb-4 text-[var(--text-light)]">
               We provide secure virtual therapy sessions via:
             </p>
-            <div className="flex gap-4">
+            <div className="flex flex-wrap gap-3">
               <div className="px-4 py-2 bg-[var(--secondary)] rounded-xl text-[var(--primary)] font-bold text-sm">
-                Google Meet
-              </div>
-              <div className="px-4 py-2 bg-[var(--secondary)] rounded-xl text-[var(--primary)] font-bold text-sm">
-                Zoom
+                Mindstel — Personalised Therapy Platform
               </div>
             </div>
-            <p className="mt-8 text-[var(--text-light)] italic italic">
+            <p className="mt-6 text-[var(--text-light)] italic">
               Seamless care from the comfort of your home.
             </p>
+            <div className="mt-6">
+              <AlexButton
+                href="https://mindstel.com/discover"
+                target="_blank"
+                rel="noopener noreferrer"
+                size="md"
+                className="shadow-lg hover:shadow-xl">
+                Choose from 21+ Expert Therapists
+              </AlexButton>
+            </div>
           </div>
         </div>
       </div>

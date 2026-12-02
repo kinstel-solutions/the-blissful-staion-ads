@@ -372,9 +372,7 @@ export function ContactForm() {
           size="md"
           className="shadow-xl w-full sm:w-auto"
           disabled={status === "submitting"}>
-          {status === "submitting"
-            ? "Scheduling..."
-            : "Schedule My Appointment"}
+          {status === "submitting" ? "Scheduling..." : "Send an Enquiry"}
         </AlexButton>
       </div>
     </form>

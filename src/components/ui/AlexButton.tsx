@@ -4,6 +4,8 @@ import { cn } from '@/lib/utils';
 
 interface AlexButtonProps {
   href?: string;
+  target?: React.HTMLAttributeAnchorTarget;
+  rel?: string;
   onClick?: (e: React.MouseEvent<HTMLAnchorElement | HTMLButtonElement>) => void;
   children: React.ReactNode;
   className?: string;
@@ -15,6 +17,8 @@ interface AlexButtonProps {
 
 export function AlexButton({
   href,
+  target,
+  rel,
   onClick,
   children,
   className = '',
@@ -63,8 +67,23 @@ export function AlexButton({
   );
 
   if (href) {
+    const resolvedRel = rel ?? (target === '_blank' ? 'noopener noreferrer' : undefined);
+    if (/^https?:\/\//i.test(href)) {
+      return (
+        <a
+          href={href}
+          target={target}
+          rel={resolvedRel}
+          className={baseClasses}
+          onClick={onClick}
+        >
+          {content}
+        </a>
+      );
+    }
+
     return (
-      <Link href={href} className={baseClasses} onClick={onClick}>
+      <Link href={href} target={target} rel={resolvedRel} className={baseClasses} onClick={onClick}>
         {content}
       </Link>
     );
