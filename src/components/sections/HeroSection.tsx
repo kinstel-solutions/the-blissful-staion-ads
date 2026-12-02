@@ -11,14 +11,7 @@ import { createPortal } from "react-dom";
 import Image from "next/image";
 import { AlexButton } from "@/components/ui/AlexButton";
 import { RotatingWords } from "@/components/ui/RotatingWords";
-import {
-  ChevronLeft,
-  ChevronRight,
-  Leaf,
-  Phone,
-  X,
-  ZoomIn,
-} from "lucide-react";
+import { ChevronLeft, ChevronRight, Leaf, Phone, X, ZoomIn } from "lucide-react";
 import { trackGAEvent } from "@/utils/analytics";
 
 const emptySubscribe = () => () => {};
@@ -75,10 +68,6 @@ export function HeroSection() {
     if (autoScrollTimer.current) {
       clearInterval(autoScrollTimer.current);
       autoScrollTimer.current = null;
-    }
-    if (timeoutRef.current) {
-      clearTimeout(timeoutRef.current);
-      timeoutRef.current = null;
     }
   }, []);
 
@@ -148,9 +137,10 @@ export function HeroSection() {
   }, [selectedImageIndex]);
 
   useEffect(() => {
-    timeoutRef.current = setTimeout(startTimer, 5000);
+    startTimer();
     return () => {
       stopTimer();
+      if (timeoutRef.current) clearTimeout(timeoutRef.current);
     };
   }, [startTimer, stopTimer]);
 
@@ -168,8 +158,8 @@ export function HeroSection() {
               <div className="inline-flex items-center bg-[#E8F5E9] text-[var(--primary)] text-[10px] font-bold tracking-[1.2px] px-3 py-1.5 rounded-full uppercase font-outfit">
                 100% Confidential
               </div>
-              <div className="inline-flex items-center  bg-[#E8F5E9] text-[var(--primary)] text-[10px] font-bold tracking-[1.2px] px-3 py-1.5 rounded-full uppercase font-outfit">
-                50% Off- First Session
+              <div className="inline-flex items-center bg-[#E8F5E9] text-[var(--primary)] text-[10px] font-bold tracking-[1.2px] px-3 py-1.5 rounded-full uppercase font-outfit">
+                Therapy Starting @₹799
               </div>
             </div>
 
@@ -214,14 +204,13 @@ export function HeroSection() {
                 Let&apos;s Talk
               </AlexButton>
               <AlexButton
-                href="https://mindstel.com/therapist/b03d9a57-c7b5-451d-8510-0ed0fb9b3a97"
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() =>
-                  trackGAEvent("book_online_session", {
-                    element_id: "hero_book_online_click",
-                  })
-                }
+                href="#booking-form"
+                onClick={(e) => {
+                  e.preventDefault();
+                  window.dispatchEvent(
+                    new CustomEvent("priority-booking-click"),
+                  );
+                }}
                 size="md"
                 className="alex-button-secondary shadow-lg hover:shadow-xl">
                 Book Online Session
@@ -260,10 +249,7 @@ export function HeroSection() {
                       sizes="(max-width: 768px) 85vw, (max-width: 1024px) 500px, 600px"
                       className="object-cover transition-transform duration-500 group-hover/card:scale-105"
                       draggable="false"
-                      preload={idx === 0}
-                      fetchPriority={idx === 0 ? "high" : "low"}
-                      loading={idx === 0 ? "eager" : "lazy"}
-                      quality={70}
+                      priority={idx === 0}
                     />
 
                     {/* "Click to expand" Badge */}
@@ -370,8 +356,7 @@ export function HeroSection() {
                   fill
                   sizes="(max-width: 1200px) 95vw, 1200px"
                   className="object-contain"
-                  loading="eager"
-                  quality={75}
+                  priority
                 />
               </div>
 

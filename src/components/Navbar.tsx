@@ -46,6 +46,7 @@ export function Navbar() {
             width={50}
             height={50}
             className="md:hidden object-contain"
+            priority
           />
           <Image
             src="/assets/iconLogo.jpeg"
@@ -53,6 +54,7 @@ export function Navbar() {
             width={44}
             height={44}
             className="hidden md:block rounded-full object-cover"
+            priority
           />
           <span className="hidden md:block">The Blissful Station</span>
         </Link>
