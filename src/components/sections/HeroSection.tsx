@@ -11,7 +11,14 @@ import { createPortal } from "react-dom";
 import Image from "next/image";
 import { AlexButton } from "@/components/ui/AlexButton";
 import { RotatingWords } from "@/components/ui/RotatingWords";
-import { ChevronLeft, ChevronRight, Leaf, Phone, X, ZoomIn } from "lucide-react";
+import {
+  ChevronLeft,
+  ChevronRight,
+  Leaf,
+  Phone,
+  X,
+  ZoomIn,
+} from "lucide-react";
 import { trackGAEvent } from "@/utils/analytics";
 
 const emptySubscribe = () => () => {};
@@ -159,7 +166,7 @@ export function HeroSection() {
                 100% Confidential
               </div>
               <div className="inline-flex items-center bg-[#E8F5E9] text-[var(--primary)] text-[10px] font-bold tracking-[1.2px] px-3 py-1.5 rounded-full uppercase font-outfit">
-                Therapy Starting @₹799
+                50% Off First Session
               </div>
             </div>
 
@@ -204,13 +211,14 @@ export function HeroSection() {
                 Let&apos;s Talk
               </AlexButton>
               <AlexButton
-                href="#booking-form"
-                onClick={(e) => {
-                  e.preventDefault();
-                  window.dispatchEvent(
-                    new CustomEvent("priority-booking-click"),
-                  );
-                }}
+                href="http://localhost:3000/#contact"
+                // target="_blank"
+                rel="noopener noreferrer"
+                onClick={() =>
+                  trackGAEvent("book_online_session", {
+                    element_id: "hero_book_online_click",
+                  })
+                }
                 size="md"
                 className="alex-button-secondary shadow-lg hover:shadow-xl">
                 Book Online Session

@@ -169,7 +169,9 @@ export default function ExpertPsychologistPage() {
             </p>
 
             <AlexButton
-              href="/#booking-form"
+              href="https://mindstel.com/therapist/b03d9a57-c7b5-451d-8510-0ed0fb9b3a97"
+              target="_blank"
+              rel="noopener noreferrer"
               size="md"
               className="shadow-xl">
               Schedule My Appointment
@@ -240,7 +242,9 @@ export default function ExpertPsychologistPage() {
             </div>
 
             <AlexButton
-              href="/#booking-form"
+              href="https://mindstel.com/therapist/d8675d47-892f-475c-871f-7f588ad5efe8"
+              target="_blank"
+              rel="noopener noreferrer"
               size="md"
               className="shadow-xl">
               Schedule My Appointment
@@ -429,17 +433,24 @@ export default function ExpertPsychologistPage() {
             <p className="mb-4 text-[var(--text-light)]">
               We provide secure virtual therapy sessions via:
             </p>
-            <div className="flex gap-4">
+            <div className="flex flex-wrap gap-3">
               <div className="px-4 py-2 bg-[var(--secondary)] rounded-xl text-[var(--primary)] font-bold text-sm">
-                Google Meet
-              </div>
-              <div className="px-4 py-2 bg-[var(--secondary)] rounded-xl text-[var(--primary)] font-bold text-sm">
-                Zoom
+                Mindstel — Personalised Therapy Platform
               </div>
             </div>
-            <p className="mt-8 text-[var(--text-light)] italic italic">
+            <p className="mt-6 text-[var(--text-light)] italic">
               Seamless care from the comfort of your home.
             </p>
+            <div className="mt-6">
+              <AlexButton
+                href="https://mindstel.com/discover"
+                target="_blank"
+                rel="noopener noreferrer"
+                size="md"
+                className="shadow-lg hover:shadow-xl">
+                Choose from 21+ Expert Therapists
+              </AlexButton>
+            </div>
           </div>
         </div>
       </div>
