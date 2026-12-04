@@ -211,7 +211,7 @@ export function HeroSection() {
                 Let&apos;s Talk
               </AlexButton>
               <AlexButton
-                href="http://localhost:3000/#contact"
+                href="https://www.theblissfulstation.com/#contact"
                 // target="_blank"
                 rel="noopener noreferrer"
                 onClick={() =>
