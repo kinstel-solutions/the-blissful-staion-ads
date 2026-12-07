@@ -4,8 +4,14 @@ const posthogToken = process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN || process.en
 
 if (posthogToken) {
   posthog.init(posthogToken, {
-    api_host: process.env.NEXT_PUBLIC_POSTHOG_HOST || 'https://us.i.posthog.com',
+    api_host: '/ph-relay',
+    ui_host: 'https://us.posthog.com',
     defaults: '2026-05-30',
+    session_recording: {
+      maskAllInputs: false,
+      maskTextSelector: null,
+      maskAllElementAttributes: false,
+    },
   })
 
   if (typeof window !== 'undefined') {
